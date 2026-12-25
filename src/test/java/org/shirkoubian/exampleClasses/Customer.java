@@ -2,6 +2,8 @@ package org.shirkoubian.exampleClasses;
 
 import org.shirkoubian.miniValidator.annotations.*;
 
+import java.util.List;
+
 public class Customer {
 
     @NotNull
@@ -13,11 +15,14 @@ public class Customer {
     private Integer age;
 
     @Email(message = "email invalid")
-    @Min(message = "email min is 8", min = 8)
+    @Size(message = "email min is 8", min = 8)
     private String email;
 
     @Valid
     private Address address;
+
+    @Valid
+    private List<Order> orders;
 
     public String getName() {
         return name;
@@ -49,5 +54,13 @@ public class Customer {
 
     public void setAge(Integer age) {
         this.age = age;
+    }
+
+    public List<Order> getOrders() {
+        return orders;
+    }
+
+    public void setOrders(List<Order> orders) {
+        this.orders = orders;
     }
 }

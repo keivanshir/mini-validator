@@ -10,6 +10,7 @@ import java.lang.annotation.Annotation;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.util.Collection;
 
 public class ValidatorImpl implements Validator{
 
@@ -19,8 +20,13 @@ public class ValidatorImpl implements Validator{
         this.registry = validatorRegistry;
     }
 
-    public ValidationResult validate(Object object, Class<?>... groups) {
 
+    public ValidationResult validate(Object object, Class<?>... groups) {
+        return validate(object, "");
+    }
+
+
+    private ValidationResult validate(Object object, String parentPath){
         ValidationResult result = new ValidationResult();
 
         if (object == null) {
@@ -39,17 +45,39 @@ public class ValidatorImpl implements Validator{
 
             try {
 
+                String fieldPath = parentPath.isEmpty()
+                        ? field.getName()
+                        : parentPath + "." + field.getName();
+
+                Object value = field.get(object);
+
                 if (field.isAnnotationPresent(Valid.class)) {
 
-                    Object nestedObject = field.get(object);
+                    if (value instanceof Collection<?>) {
 
-                    if (nestedObject != null) {
-                        ValidationResult nestedResult = validate(nestedObject);
+                        Collection<?> collection = (Collection<?>) value;
+
+                        int index = 0;
+
+                        for (Object element : collection) {
+
+                            if (element != null) {
+
+                                ValidationResult nestedResult = validate(element, fieldPath + "[" + index + "]");
+
+                                result.addErrors(nestedResult.getErrors());
+                            }
+
+                            index++;
+                        }
+
+                    } else {
+                        ValidationResult nestedResult = validate(value, fieldPath);
+
                         result.addErrors(nestedResult.getErrors());
                     }
                 }
 
-                Object value = field.get(object);
 
                 Annotation[] annotations = field.getDeclaredAnnotations();
 
@@ -70,7 +98,7 @@ public class ValidatorImpl implements Validator{
 
                         result.addError(
                                 new ValidationError(
-                                        field.getName(),
+                                        fieldPath,
                                         String.valueOf(message)
                                 )
                         );

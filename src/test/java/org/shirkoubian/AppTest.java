@@ -47,12 +47,16 @@ public class AppTest extends TestCase {
         address.setCity(null);
         address.setAlley("Mahdieh");
         address.setStreet("Amir Kabir");
-        address.setNumber("d2569");
+        address.setNumber("2569");
         Customer customer = new Customer();
         customer.setAddress(address);
         customer.setName("Keivan");
         customer.setEmail("25@mg");
         customer.setAge(160);
+
+        List<Order> orders = new ArrayList<>();
+        orders.add(order);
+        customer.setOrders(orders);
 
         System.out.println("customer object error: " + validator.validate(customer));
 //        System.out.println("address object error: " + validator.validate(address));
