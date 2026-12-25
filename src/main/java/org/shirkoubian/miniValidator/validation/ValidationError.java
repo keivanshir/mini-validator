@@ -1,36 +1,36 @@
 package org.shirkoubian.miniValidator.validation;
 
-public class ValidationError {
+import java.util.Objects;
 
-    private String field;
-    private String message;
+public final class ValidationError {
+    private final String field;
+    private final String message;
+    private final String annotation;
 
     public ValidationError(String field, String message) {
-        this.field = field;
-        this.message = message;
+        this(field, message, null);
+    }
+
+    public ValidationError(String field, String message, String annotation) {
+        this.field = Objects.requireNonNull(field);
+        this.message = Objects.requireNonNull(message);
+        this.annotation = annotation;
     }
 
     public String getField() {
         return field;
     }
 
-    public void setField(String field) {
-        this.field = field;
-    }
-
     public String getMessage() {
         return message;
     }
 
-    public void setMessage(String message) {
-        this.message = message;
+    public String getAnnotation() {
+        return annotation;
     }
 
     @Override
     public String toString() {
-        return "ValidationError{" +
-                "field='" + field + '\'' +
-                ", message='" + message + '\'' +
-                '}';
+        return field + ": " + message;
     }
 }

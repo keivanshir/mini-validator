@@ -7,7 +7,6 @@ import org.shirkoubian.exampleClasses.Address;
 import org.shirkoubian.exampleClasses.Customer;
 import org.shirkoubian.exampleClasses.Order;
 import org.shirkoubian.miniValidator.ValidatorImpl;
-import org.shirkoubian.miniValidator.annotations.NotNull;
 import org.shirkoubian.miniValidator.validation.ValidatorRegistry;
 
 import java.util.ArrayList;

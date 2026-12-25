@@ -1,18 +1,16 @@
 package org.shirkoubian.miniValidator.validation;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
-public class ValidationResult {
-
+public final class ValidationResult {
     private final List<ValidationError> errors = new ArrayList<>();
 
     public void addError(ValidationError error) {
-        errors.add(error);
+        errors.add(Objects.requireNonNull(error));
     }
 
-    public void addErrors(List<ValidationError> newErrors) {
-        errors.addAll(newErrors);
+    public void addErrors(Collection<ValidationError> values) {
+        errors.addAll(values);
     }
 
     public boolean isValid() {
@@ -20,13 +18,15 @@ public class ValidationResult {
     }
 
     public List<ValidationError> getErrors() {
-        return errors;
+        return Collections.unmodifiableList(errors);
+    }
+
+    public int getErrorCount() {
+        return errors.size();
     }
 
     @Override
     public String toString() {
-        return "ValidationResult{" +
-                "errors=" + errors +
-                '}';
+        return "ValidationResult{valid=" + isValid() + ", errors=" + errors + '}';
     }
 }

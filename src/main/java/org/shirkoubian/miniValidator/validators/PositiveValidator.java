@@ -2,18 +2,11 @@ package org.shirkoubian.miniValidator.validators;
 
 import org.shirkoubian.miniValidator.annotations.Positive;
 
-public class PositiveValidator implements ConstraintValidator<Positive> {
+import java.math.BigDecimal;
 
-    @Override
-    public boolean isValid(Object value, Positive annotation) {
-        if (value == null){
-            return false;
-        }
-
-        if (value instanceof Number){
-            return ((Number) value).doubleValue() > 0x0;
-        }
-
-        return false;
+public final class PositiveValidator implements ConstraintValidator<Positive> {
+    public boolean isValid(Object v, Positive a) {
+        if (v == null) return true;
+        return NumberUtils.toBigDecimal(v).compareTo(BigDecimal.ZERO) > 0;
     }
 }

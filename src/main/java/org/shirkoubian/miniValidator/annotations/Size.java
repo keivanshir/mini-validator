@@ -8,11 +8,13 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 @Retention(RetentionPolicy.RUNTIME)
-@Target(ElementType.FIELD)
+@Target({ElementType.FIELD, ElementType.ANNOTATION_TYPE, ElementType.RECORD_COMPONENT})
 public @interface Size {
     int min() default 0;
-    int max() default Integer.MAX_VALUE;
-    String message() default "Invalid size";
-    Class<?>[] groups() default {Default.class};
 
+    int max() default Integer.MAX_VALUE;
+
+    String message() default "size must be between {min} and {max}";
+
+    Class<?>[] groups() default {Default.class};
 }

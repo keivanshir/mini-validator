@@ -8,9 +8,13 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 @Retention(RetentionPolicy.RUNTIME)
-@Target(ElementType.FIELD)
+@Target({ElementType.FIELD, ElementType.ANNOTATION_TYPE, ElementType.RECORD_COMPONENT})
 public @interface Max {
-    String message() ;
-    double max();
+    String message() default "must be less than or equal to {max}";
+
+    double max() default Double.NaN;
+
+    String value() default "";
+
     Class<?>[] groups() default {Default.class};
 }

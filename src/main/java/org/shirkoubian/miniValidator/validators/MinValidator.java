@@ -1,21 +1,22 @@
 package org.shirkoubian.miniValidator.validators;
 
 import org.shirkoubian.miniValidator.annotations.Min;
-import org.shirkoubian.miniValidator.utils.NumberUtils;
 
 import java.math.BigDecimal;
 
-public class MinValidator implements ConstraintValidator<Min>{
+public final class MinValidator implements ConstraintValidator<Min> {
     @Override
     public boolean isValid(Object value, Min annotation) {
-
-        if (value == null) {
-            return true;
+        if (value == null) return true;
+        String configured = annotation.value().isEmpty()
+                ? BigDecimal.valueOf(annotation.min()).toPlainString()
+                : annotation.value();
+        BigDecimal bound;
+        try {
+            bound = new BigDecimal(configured);
+        } catch (NumberFormatException ex) {
+            throw new IllegalArgumentException("Invalid @Min bound: " + configured, ex);
         }
-
-        BigDecimal actual = NumberUtils.toBigDecimal(value);
-        BigDecimal minimum = BigDecimal.valueOf(annotation.min());
-
-        return actual.compareTo(minimum) >= 0;
+        return NumberUtils.toBigDecimal(value).compareTo(bound) >= 0;
     }
 }

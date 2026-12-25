@@ -6,32 +6,16 @@ import java.lang.reflect.Array;
 import java.util.Collection;
 import java.util.Map;
 
-public class SizeValidator implements ConstraintValidator<Size>{
-
-    @Override
-    public boolean isValid(Object value, Size annotation) {
-        if (value == null) {
-            return true;
-        }
-
-        int size;
-
-        if (value instanceof CharSequence) {
-            size = ((CharSequence) value).length();
-
-        } else if (value instanceof Collection<?>) {
-            size = ((Collection<?>) value).size();
-
-        } else if (value instanceof Map<?, ?>) {
-            size = ((Map<?, ?>) value).size();
-
-        } else if (value.getClass().isArray()) {
-            size = Array.getLength(value);
-
-        } else {
-            throw new IllegalArgumentException("@Size does not support " + value.getClass().getName());
-        }
-
-        return size >= annotation.min() && size <= annotation.max();
+public final class SizeValidator implements ConstraintValidator<Size> {
+    public boolean isValid(Object v, Size a) {
+        if (v == null) return true;
+        if (a.min() < 0 || a.max() < a.min()) throw new IllegalArgumentException("Invalid @Size range");
+        int n;
+        if (v instanceof CharSequence) n = ((CharSequence) v).length();
+        else if (v instanceof Collection<?>) n = ((Collection<?>) v).size();
+        else if (v instanceof Map<?, ?>) n = ((Map<?, ?>) v).size();
+        else if (v.getClass().isArray()) n = Array.getLength(v);
+        else throw new IllegalArgumentException("@Size does not support " + v.getClass().getName());
+        return n >= a.min() && n <= a.max();
     }
 }

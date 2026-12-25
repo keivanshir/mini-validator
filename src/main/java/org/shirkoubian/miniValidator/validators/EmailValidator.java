@@ -4,23 +4,12 @@ import org.shirkoubian.miniValidator.annotations.Email;
 
 import java.util.regex.Pattern;
 
-public class EmailValidator implements ConstraintValidator<Email> {
+public final class EmailValidator implements ConstraintValidator<Email> {
+    private static final Pattern EMAIL = Pattern.compile("^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$");
 
-    private static Pattern EMAIL_REGEX = Pattern.compile(
-            "^(?=.{1,64}@)[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*@"
-            + "[^-][A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(\\.[A-Za-z]{2,})$");
-
-    @Override
-    public boolean isValid(Object value, Email annotation) {
-
-        if (value == null){
-            return false;
-        }
-
-        if (!(value instanceof String)){
-            return false;
-        }
-
-        return EMAIL_REGEX.matcher(String.valueOf(value)).matches();
+    public boolean isValid(Object v, Email a) {
+        if (v == null) return true;
+        if (!(v instanceof CharSequence)) throw new IllegalArgumentException("@Email supports CharSequence");
+        return EMAIL.matcher((CharSequence) v).matches();
     }
 }

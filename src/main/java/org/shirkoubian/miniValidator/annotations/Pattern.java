@@ -8,9 +8,11 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 @Retention(RetentionPolicy.RUNTIME)
-@Target(ElementType.FIELD)
+@Target({ElementType.FIELD, ElementType.ANNOTATION_TYPE, ElementType.RECORD_COMPONENT})
 public @interface Pattern {
-    String message() default "Invalid format";
     String regexp();
+
+    String message() default "must match the required pattern";
+
     Class<?>[] groups() default {Default.class};
 }
